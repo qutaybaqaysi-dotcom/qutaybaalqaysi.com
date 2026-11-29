@@ -94,7 +94,7 @@
   <img class="hero work" src="" alt="">
   <script>
     /* A different five-star painting on each visit */
-    var WORKS = [{"src": "images/home/2020-05-02_223715.jpg", "full": "images/home/2020-05-02_223715.jpg", "title": "In the Studio", "year": "2020", "medium": "Oil and charcoal on linen", "size": "40 x 30 in. (101.6 x 76.2 cm)", "id": "QQ_2020_001_01"}, {"src": "images/home/2020-10-25_222629.jpg", "full": "images/home/2020-10-25_222629.jpg", "title": "First Tracing", "year": "2020", "medium": "Acrylic, oil, resin, charcoal on Arches oil paper", "size": "72 x 51 in. (182.88 x 129.54 cm)", "id": "QQ_2020_002_01"}];
+    var WORKS = [{"src": "images/home/2020-05-02_223715.jpg", "full": "images/full/2020-05-02_223715.jpg", "title": "In the Studio", "year": "2020", "medium": "Oil and charcoal on linen", "size": "40 x 30 in. (101.6 x 76.2 cm)", "id": "QQ_2020_001_01"}, {"src": "images/home/2020-10-25_222629.jpg", "full": "images/full/2020-10-25_222629.jpg", "title": "First Tracing", "year": "2020", "medium": "Acrylic, oil, resin, charcoal on Arches oil paper", "size": "72 x 51 in. (182.88 x 129.54 cm)", "id": "QQ_2020_002_01"}];
     (function () {
       var last = null, i;
       try { last = localStorage.getItem('qq-home'); } catch (e) {}
@@ -187,13 +187,15 @@
       }
       function zoom(f, cx, cy) {
         var nz = Math.min(4, Math.max(1, z * f));
+        /* load the 5000 px file only when someone zooms in */
+        if (nz > 1 && work.dataset.full && img.getAttribute('src') !== work.dataset.full) { img.src = work.dataset.full; }
         if (cx === undefined) { cx = innerWidth / 2; cy = innerHeight / 2; }
         var ox = cx - innerWidth / 2, oy = cy - innerHeight / 2;
         x = ox - (ox - x) * nz / z; y = oy - (oy - y) * nz / z; z = nz;
         if (z === 1) { center(); } else { draw(); }
       }
       function open() {
-        img.src = work.dataset.full || work.src; img.alt = work.alt;
+        img.src = work.src; img.alt = work.alt;
         lb.hidden = false;
         if (img.complete) { center(); } else { img.onload = center; }
       }
