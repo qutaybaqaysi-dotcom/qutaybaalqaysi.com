@@ -26,7 +26,7 @@
   .name {
     position: fixed; top: 0; right: 24px; margin: 0;
     height: var(--bar); display: flex; align-items: center;
-    font-size: 25px; font-weight: 200; letter-spacing: 0.1em; line-height: 1;
+    font-size: 25px; font-weight: 300; letter-spacing: 0.1em; line-height: 1;
     color: var(--ink, #000);
     white-space: nowrap; z-index: 3;
   }
@@ -138,8 +138,8 @@
   </script>
   <div class="bar"></div>
   <h1 class="name">QUTAYBA al QAYSI</h1>
-  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="square"><path d="M3 7h20M3 13h20M3 19h20"/></svg></button>
-  <button class="search-btn" type="button" aria-label="Search" aria-expanded="false" aria-controls="search"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.2 16.2L22 22"/></svg></button>
+  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square"><path d="M3 7h20M3 13h20M3 19h20"/></svg></button>
+  <button class="search-btn" type="button" aria-label="Search" aria-expanded="false" aria-controls="search"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.2 16.2L22 22"/></svg></button>
   <div class="search" id="search" hidden><input type="search" placeholder="Search" aria-label="Search the work"><ul></ul></div>
   <nav class="menu" id="menu" hidden>
     <a href="#">Work</a>
@@ -148,7 +148,7 @@
   </nav>
   <script>
     var mb = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
-    var HAM = mb.innerHTML, X = '<svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="square"><path d="M5 5l16 16M21 5L5 21"/></svg>';
+    var HAM = mb.innerHTML, X = '<svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square"><path d="M5 5l16 16M21 5L5 21"/></svg>';
     var sb = document.querySelector('.search-btn'), sp = document.getElementById('search'),
         si = sp.querySelector('input'), sl = sp.querySelector('ul'), MAG = sb.innerHTML;
     function setMenu(open) {
