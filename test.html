@@ -50,6 +50,27 @@
   }
   .menu a:hover { color: #777; }
   body.menu-open .menu-btn { color: #000; text-shadow: none; }
+  .menu-btn svg, .search-btn svg { width: 26px; height: 26px; display: block; }
+  .search-btn {
+    position: fixed; top: 0; left: 70px; z-index: 5;
+    height: var(--bar); display: flex; align-items: center;
+    border: 0; background: none; padding: 0; cursor: pointer; color: var(--ink, #000);
+  }
+  .search {
+    position: fixed; top: var(--bar); left: 0; right: 0; bottom: 0; z-index: 4; background: rgba(255,255,255,0.97);
+    padding: 40px 24px 24px; overflow: auto;
+  }
+  .search[hidden] { display: none; }
+  .search input {
+    width: min(560px, 100%); border: 0; border-bottom: 1px solid #000; outline: 0; background: none;
+    font: 100 32px/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: 0.04em; padding: 0 0 6px;
+  }
+  .search input::-webkit-search-cancel-button { -webkit-appearance: none; }
+  .search ul { list-style: none; padding: 0; margin: 28px 0 0; }
+  .search li { margin: 0 0 14px; cursor: pointer; font-weight: 300; font-size: 15px; line-height: 1.35; }
+  .search li i { font-size: 17px; }
+  .search li span { color: #8a8a8a; }
+  .search li:hover { color: #777; }
   .lb-caption {
     position: absolute; left: 24px; bottom: 24px; z-index: 2;
     margin: 0; color: #ccc; font-size: 12.5px; font-weight: 300; line-height: 1.3;
@@ -87,6 +108,7 @@
     :root { --bar: 56px; }
     .name { font-size: 18px; right: 16px; }
     .menu-btn { left: 16px; font-size: 14px; line-height: 18px; }
+    .search-btn { left: 60px; }
   }
 </style>
 </head>
@@ -100,15 +122,25 @@
       try { last = localStorage.getItem('qq-home'); } catch (e) {}
       do { i = Math.floor(Math.random() * WORKS.length); } while (WORKS.length > 1 && WORKS[i].id === last);
       try { localStorage.setItem('qq-home', WORKS[i].id); } catch (e) {}
-      var w = WORKS[i], h = document.querySelector('.hero');
-      h.src = w.src; h.dataset.full = w.full;
-      h.alt = w.title + ', ' + w.year + ', ' + w.medium.toLowerCase() + ', by Qutayba al Qaysi';
-      window.HOME_WORK = w;
+      window.showWork = function (w) {
+        var h = document.querySelector('.hero');
+        h.src = w.src; h.dataset.full = w.full;
+        h.alt = w.title + ', ' + w.year + ', ' + w.medium.toLowerCase() + ', by Qutayba al Qaysi';
+        window.HOME_WORK = w;
+        var c = document.getElementById('lbcap');
+        if (c) {
+          c.innerHTML = ''; var it = document.createElement('i'); it.textContent = w.title; c.appendChild(it);
+          [w.year, w.medium, w.size].forEach(function (s) { c.appendChild(document.createElement('br')); c.appendChild(document.createTextNode(s)); });
+        }
+      };
+      window.showWork(WORKS[i]);
     })();
   </script>
   <div class="bar"></div>
   <h1 class="name">QUTAYBA al QAYSI</h1>
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">MENU</button>
+  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M3 7h20M3 13h20M3 19h20"/></svg></button>
+  <button class="search-btn" type="button" aria-label="Search" aria-expanded="false" aria-controls="search"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.2 16.2L22 22"/></svg></button>
+  <div class="search" id="search" hidden><input type="search" placeholder="Search" aria-label="Search the work"><ul></ul></div>
   <nav class="menu" id="menu" hidden>
     <a href="#">Work</a>
     <a href="#">Bio</a>
@@ -116,12 +148,33 @@
   </nav>
   <script>
     var mb = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
-    mb.addEventListener('click', function () {
-      menu.hidden = !menu.hidden;
-      document.body.classList.toggle('menu-open', !menu.hidden);
-      mb.textContent = menu.hidden ? 'MENU' : 'CLOSE';
-      mb.setAttribute('aria-expanded', String(!menu.hidden));
-    });
+    var HAM = mb.innerHTML, X = '<svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M5 5l16 16M21 5L5 21"/></svg>';
+    var sb = document.querySelector('.search-btn'), sp = document.getElementById('search'),
+        si = sp.querySelector('input'), sl = sp.querySelector('ul'), MAG = sb.innerHTML;
+    function setMenu(open) {
+      menu.hidden = !open; document.body.classList.toggle('menu-open', open);
+      mb.innerHTML = open ? X : HAM; mb.setAttribute('aria-expanded', String(open));
+    }
+    function setSearch(open) {
+      sp.hidden = !open; sb.innerHTML = open ? X : MAG; sb.setAttribute('aria-expanded', String(open));
+      if (open) { si.value = ''; list(''); si.focus(); }
+    }
+    function list(q) {
+      q = q.toLowerCase(); sl.innerHTML = '';
+      WORKS.filter(function (w) {
+        return !q || [w.title, w.year, w.medium, w.id].join(' ').toLowerCase().indexOf(q) > -1;
+      }).forEach(function (w) {
+        var li = document.createElement('li'), i = document.createElement('i'), s = document.createElement('span');
+        i.textContent = w.title; s.textContent = w.year + ', ' + w.medium;
+        li.appendChild(i); li.appendChild(document.createElement('br')); li.appendChild(s);
+        li.addEventListener('click', function () { setSearch(false); window.showWork(w); document.querySelector('.hero').click(); });
+        sl.appendChild(li);
+      });
+    }
+    si.addEventListener('input', function () { list(si.value); });
+    mb.addEventListener('click', function () { setSearch(false); setMenu(menu.hidden); });
+    sb.addEventListener('click', function () { setMenu(false); setSearch(sp.hidden); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setSearch(false); setMenu(false); } });
   </script>
   <script>
     /* Drag the painting to move the crop; a plain tap or click opens the lightbox */
