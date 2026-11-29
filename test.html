@@ -53,6 +53,7 @@
   .lb-caption {
     position: absolute; left: 24px; bottom: 24px; z-index: 2;
     margin: 0; color: #ccc; font-size: 12.5px; font-weight: 300; line-height: 1.3;
+    max-width: 230px;
   }
   /* Lightbox: full screen, dark gray; + and - to zoom, drag to look around */
   .lb {
@@ -90,7 +91,94 @@
 </style>
 </head>
 <body>
-  <img class="hero work" src="images/2020-10-25_048.jpg" alt="Tracing No. 7, 2020, oil and charcoal on vellum, by Qutayba al Qaysi">
+  <img class="hero work" src="" alt="">
+  <script>
+    /* A different five-star painting on each visit */
+    var WORKS = [
+      {
+      "src": "images/home/2020-05-02_223715.jpg",
+      "full": "images/full/2020-05-02_223715.jpg",
+      "title": "In the Studio",
+      "year": "2020",
+      "medium": "Oil and charcoal on linen",
+      "size": "40 x 30 in. (101.6 x 76.2 cm)",
+      "id": "QQ_2020_001_01"
+      },
+      {
+      "src": "images/home/2020-05-03_210000.jpg",
+      "full": "images/full/2020-05-03_210000.jpg",
+      "title": "After the Last Dream",
+      "year": "2020",
+      "medium": "Oil, enamel, charcoal, fabric on Arches oil paper",
+      "size": "30 x 22 1/2 in. (76.2 x 57.15 cm)",
+      "id": "QQ_2020_014_01"
+      },
+      {
+      "src": "images/home/2020-10-25_165004.jpg",
+      "full": "images/full/2020-10-25_165004.jpg",
+      "title": "Tracing No. 7",
+      "year": "2020",
+      "medium": "Oil and charcoal on vellum",
+      "size": "60 x 48 in. (152.4 x 121.92 cm)",
+      "id": "QQ_2020_010_01"
+      },
+      {
+      "src": "images/home/2020-10-25_220247.jpg",
+      "full": "images/full/2020-10-25_220247.jpg",
+      "title": "Tracing No. 6",
+      "year": "2020",
+      "medium": "Oil and charcoal on vellum",
+      "size": "72 x 60 in. (182.88 x 152.4 cm)",
+      "id": "QQ_2020_009_01"
+      },
+      {
+      "src": "images/home/2020-10-25_221922.jpg",
+      "full": "images/full/2020-10-25_221922.jpg",
+      "title": "Untitled (Tracing 8/11)",
+      "year": "2020",
+      "medium": "Oil and charcoal on Arches oil paper",
+      "size": "72 x 51 in. (182.88 x 129.54 cm)",
+      "id": "QQ_2020_011_01"
+      },
+      {
+      "src": "images/home/2020-10-25_222629.jpg",
+      "full": "images/full/2020-10-25_222629.jpg",
+      "title": "First Tracing",
+      "year": "2020",
+      "medium": "Acrylic, oil, resin, charcoal on Arches oil paper",
+      "size": "72 x 51 in. (182.88 x 129.54 cm)",
+      "id": "QQ_2020_002_01"
+      },
+      {
+      "src": "images/home/2021-10-20_163711.jpg",
+      "full": "images/full/2021-10-20_163711.jpg",
+      "title": "Night Sirens (Tracing No. 2)",
+      "year": "2020-21",
+      "medium": "Oil, wax and charcoal on canvas mounted on cradled wood panel",
+      "size": "72 x 60 in. (182.88 x 152.4 cm)",
+      "id": "QQ_2020_004_01"
+      },
+      {
+      "src": "images/home/2022-06-17_152222.jpg",
+      "full": "images/full/2022-06-17_152222.jpg",
+      "title": "Untitled (Tracing No. 1)",
+      "year": "2020-21",
+      "medium": "Oil, charcoal and wax on canvas mounted on cradled wood panel",
+      "size": "72 x 60 in. (182.88 x 152.4 cm)",
+      "id": "QQ_2020_003_01"
+      }
+      ];
+    (function () {
+      var last = null, i;
+      try { last = localStorage.getItem('qq-home'); } catch (e) {}
+      do { i = Math.floor(Math.random() * WORKS.length); } while (WORKS.length > 1 && WORKS[i].id === last);
+      try { localStorage.setItem('qq-home', WORKS[i].id); } catch (e) {}
+      var w = WORKS[i], h = document.querySelector('.hero');
+      h.src = w.src; h.dataset.full = w.full;
+      h.alt = w.title + ', ' + w.year + ', ' + w.medium.toLowerCase() + ', by Qutayba al Qaysi';
+      window.HOME_WORK = w;
+    })();
+  </script>
   <div class="bar"></div>
   <h1 class="name">QUTAYBA al QAYSI</h1>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">MENU</button>
@@ -144,7 +232,7 @@
   <div class="lb" id="lb" hidden role="dialog" aria-label="Painting, full screen">
     <img id="lbimg" alt="">
     <button class="close" type="button" aria-label="Close">&times;</button>
-    <p class="lb-caption"><i>Tracing No. 7</i><br>2020<br>Oil and charcoal on vellum<br>60 x 48 in. (152.4 x 121.92 cm)</p>
+    <p class="lb-caption" id="lbcap"></p>
     <div class="ctl">
       <button class="out" type="button" aria-label="Zoom out">&minus;</button>
       <button class="fit" type="button" aria-label="Center and fit">&bull;</button>
@@ -153,6 +241,10 @@
   </div>
   <script>
     (function () {
+      (function (w, c) {
+        var i = document.createElement('i'); i.textContent = w.title; c.appendChild(i);
+        [w.year, w.medium, w.size].forEach(function (s) { c.appendChild(document.createElement('br')); c.appendChild(document.createTextNode(s)); });
+      })(window.HOME_WORK, document.getElementById('lbcap'));
       var work = document.querySelector('.work'), lb = document.getElementById('lb'),
           img = document.getElementById('lbimg'), z = 1, x = 0, y = 0, drag = null;
       function draw() {
