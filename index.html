@@ -91,6 +91,7 @@
     position: absolute; left: 50%; top: 50%;
     max-width: calc(100vw - 96px); max-height: calc(100vh - 96px);
     transform-origin: 0 0;
+    will-change: transform; backface-visibility: hidden; -webkit-backface-visibility: hidden;
     user-select: none; -webkit-user-drag: none;
     cursor: grab;
   }
