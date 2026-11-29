@@ -91,7 +91,6 @@
     position: absolute; left: 50%; top: 50%;
     max-width: calc(100vw - 96px); max-height: calc(100vh - 96px);
     transform-origin: 0 0;
-    will-change: transform; backface-visibility: hidden; -webkit-backface-visibility: hidden;
     user-select: none; -webkit-user-drag: none;
     cursor: grab;
   }
@@ -153,11 +152,16 @@
     (function () {
       var work = document.querySelector('.work'), lb = document.getElementById('lb'),
           img = document.getElementById('lbimg'), z = 1, x = 0, y = 0, drag = null;
+      var bw = 0, bh = 0;
       function draw() {
-        img.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + z + ')';
+        img.style.width = bw * z + 'px'; img.style.height = bh * z + 'px';
+        img.style.left = 'calc(50% + ' + x + 'px)'; img.style.top = 'calc(50% + ' + y + 'px)';
       }
       function center() {
-        z = 1; x = -img.offsetWidth / 2; y = -img.offsetHeight / 2; draw();
+        img.style.width = img.style.height = img.style.maxWidth = img.style.maxHeight = '';
+        bw = img.offsetWidth; bh = img.offsetHeight;
+        img.style.maxWidth = img.style.maxHeight = 'none';
+        z = 1; x = -bw / 2; y = -bh / 2; draw();
       }
       function zoom(f, cx, cy) {
         var nz = Math.min(4, Math.max(1, z * f));
