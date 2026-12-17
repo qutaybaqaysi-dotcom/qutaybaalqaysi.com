@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact, Qutayba al Qaysi</title>
+<meta name="description" content="Contact Qutayba al Qaysi. Studio in Brooklyn, New York.">
+<style>
+  html, body { margin: 0; background: #fff; }
+  body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 100; color: #000; }
+  :root { --bar: 79px; }
+  .bar { position: fixed; top: 0; left: 0; right: 0; height: var(--bar); background: #fff; z-index: 2; }
+  .name {
+    position: fixed; top: 0; right: 24px; margin: 0; z-index: 3;
+    height: var(--bar); display: flex; align-items: center;
+    font-size: 25px; font-weight: 300; letter-spacing: 0.1em; line-height: 1; white-space: nowrap;
+  }
+  .name a { color: #000; text-decoration: none; }
+  .menu-btn {
+    position: fixed; top: 0; left: 24px; z-index: 5;
+    height: var(--bar); display: flex; align-items: center;
+    border: 0; background: none; padding: 0; cursor: pointer; color: #000;
+  }
+  .menu-btn svg { width: 24px; height: 24px; display: block; }
+  .menu {
+    position: fixed; inset: 0; z-index: 4; background: rgba(255,255,255,0.97);
+    display: flex; flex-direction: column; justify-content: center; padding-left: 24px;
+  }
+  .menu[hidden] { display: none; }
+  .menu a { color: #000; text-decoration: none; font-size: 32px; font-weight: 100; letter-spacing: 0.08em; line-height: 1.6; }
+  .menu a:hover { color: #777; }
+  main { padding: calc(var(--bar) + 120px) 24px 48px; }
+  h2 { margin: 0 0 28px; font-size: 32px; font-weight: 100; letter-spacing: 0.08em; }
+  .lines { margin: 0; font-size: 16px; font-weight: 300; line-height: 1.6; letter-spacing: 0.02em; }
+  .lines a { color: #000; text-decoration: none; border-bottom: 1px solid #bbb; }
+  .lines a:hover { color: #777; }
+  @media (max-width: 700px) {
+    :root { --bar: 56px; }
+    .name { font-size: 18px; right: 16px; }
+    .menu-btn { left: 16px; }
+    main { padding: calc(var(--bar) + 64px) 16px 40px; }
+  }
+</style>
+</head>
+<body>
+  <div class="bar"></div>
+  <h1 class="name"><a href="/">QUTAYBA al QAYSI</a></h1>
+  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square"><path d="M3 7h20M3 13h20M3 19h20"/></svg></button>
+  <nav class="menu" id="menu" hidden>
+    <a href="/">Home</a>
+    <a href="#">Work</a>
+    <a href="#">Bio</a>
+    <a href="/contact">Contact</a>
+  </nav>
+  <main>
+    <h2>Contact</h2>
+    <p class="lines">
+      <a href="mailto:studio@qutaybaalqaysi.com">studio@qutaybaalqaysi.com</a>
+    </p>
+  </main>
+  <script>
+    var mb = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
+    var HAM = mb.innerHTML, X = '<svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square"><path d="M5 5l16 16M21 5L5 21"/></svg>';
+    mb.addEventListener('click', function () {
+      var open = menu.hidden; menu.hidden = !open;
+      mb.innerHTML = open ? X : HAM; mb.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) mb.click(); });
+  </script>
+</body>
+</html>
