@@ -108,7 +108,6 @@
     cursor: pointer; padding: 0;
   }
   .lb button:hover { background: rgba(80,80,80,0.9); color: #fff; }
-  .lb .close { position: absolute; right: 24px; top: 24px; z-index: 2; }
   @media (max-width: 700px) {
     :root { --bar: 56px; }
     .name { font-size: 18px; right: 16px; }
@@ -219,13 +218,13 @@
   </script>
   <div class="lb" id="lb" hidden role="dialog" aria-label="Painting, full screen">
     <img id="lbimg" alt="">
-    <button class="close" type="button" aria-label="Close">&times;</button>
     <p class="lb-caption" id="lbcap" hidden></p>
     <div class="ctl">
       <button class="info" type="button" aria-label="Show caption" aria-pressed="false" aria-controls="lbcap">i</button>
       <button class="out" type="button" aria-label="Zoom out">&minus;</button>
       <button class="fit" type="button" aria-label="Center and fit">&bull;</button>
       <button class="in" type="button" aria-label="Zoom in">+</button>
+      <button class="close" type="button" aria-label="Close">&times;</button>
     </div>
   </div>
   <script>
