@@ -29,20 +29,25 @@
   .menu[hidden] { display: none; }
   .menu a { color: #000; text-decoration: none; font-size: 32px; font-weight: 100; letter-spacing: 0.08em; line-height: 1.6; }
   .menu a:hover { color: #777; }
-  main {
-    min-height: 100vh; box-sizing: border-box; padding: var(--bar) 24px 0;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  /* Same layout as the open menu, so Contact sits exactly where it is in the menu */
+  .page-title {
+    position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    display: flex; flex-direction: column; justify-content: center; padding-left: 24px;
   }
-  h2 { margin: 0 0 28px; font-size: 32px; font-weight: 100; letter-spacing: 0.08em; }
-  .note { margin: 0 0 24px; max-width: 440px; font-size: 16px; font-weight: 300; line-height: 1.6; color: #555; }
-  .lines { margin: 0; font-size: 18px; font-weight: 300; line-height: 1.6; letter-spacing: 0.02em; }
-  .lines a { color: #000; text-decoration: none; border-bottom: 1px solid #bbb; }
-  .lines a:hover { color: #777; }
+  .page-title span { font-size: 32px; font-weight: 100; letter-spacing: 0.08em; line-height: 1.6; }
+  .page-title .ghost { visibility: hidden; }
+  main {
+    position: fixed; inset: 0; z-index: 1;
+    display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 24px;
+  }
+  .lines { margin: 0; font-size: 18px; font-weight: 300; line-height: 1.6; }
+  .lines a { color: #1a5fd0; text-decoration: none; }
+  .lines a:hover { text-decoration: underline; }
   @media (max-width: 700px) {
     :root { --bar: 56px; }
     .name { font-size: 18px; right: 16px; }
     .menu-btn { left: 16px; }
-    main { padding: var(--bar) 16px 0; }
+    .page-title { padding-left: 16px; }
   }
 </style>
 </head>
@@ -51,16 +56,14 @@
   <h1 class="name"><a href="/">QUTAYBA al QAYSI</a></h1>
   <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square"><path d="M3 7h20M3 13h20M3 19h20"/></svg></button>
   <nav class="menu" id="menu" hidden>
-    <a href="/">Home</a>
     <a href="#">Work</a>
     <a href="#">Bio</a>
     <a href="/contact">Contact</a>
   </nav>
+  <div class="page-title" aria-hidden="true"><span class="ghost">Work</span><span class="ghost">Bio</span><span>Contact</span></div>
   <main>
-    <h2>Contact</h2>
-    <p class="note">For inquiries email here</p>
-    <p class="lines" id="email">studio [at] qutaybaalqaysi.com</p>
-    <p class="note" style="margin:24px 0 0">Thank you, I will reply shortly.</p>
+    <h2 style="position:absolute;left:-9999px">Contact</h2>
+    <p class="lines">For inquiries: <span id="email">studio [at] qutaybaalqaysi.com</span> thank you.</p>
   </main>
   <script>
     var mb = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
