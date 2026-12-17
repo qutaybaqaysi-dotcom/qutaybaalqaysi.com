@@ -1,7 +1,7 @@
 """Build the home rotation from Lightroom exports tagged Web.
 
 Usage: python3 tools/build_home.py <2400 px folder> <5000 px folder>
-Copies Web-tagged exports into images/home and images/full and rewrites WORKS in test.html.
+Copies Web-tagged exports into images/home and images/full and rewrites WORKS in index.html.
 """
 import glob, json, os, re, shutil, sys
 sys.path.insert(0, os.path.dirname(__file__))
@@ -29,8 +29,8 @@ for f in sorted(glob.glob(os.path.join(small, '*.jpg'))):
                   'title': c['title'], 'year': c['year'], 'medium': c['medium'], 'size': c['size'],
                   'id': aid.group(1).strip() if aid else name})
 for f in glob.glob('images/home/*') + glob.glob('images/full/*'): os.chmod(f, 0o644)
-t = open('test.html').read()
+t = open('index.html').read()
 s = t.index('var WORKS = ['); e = t.index('];', s) + 2
 t = t[:s] + 'var WORKS = ' + json.dumps(works, ensure_ascii=False) + ';' + t[e:]
-open('test.html', 'w').write(t)
+open('index.html', 'w').write(t)
 for w in works: print(w['id'], '|', w['title'], '|', w['medium'])
