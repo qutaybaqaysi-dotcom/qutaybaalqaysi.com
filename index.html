@@ -79,6 +79,7 @@
     max-width: 340px;
   }
   .lb-caption[hidden] { display: none; }
+  .lb .gap { margin-left: 20px; }
   .lb .info { font: italic 400 18px/36px Georgia, "Times New Roman", serif; }
   .lb .info[aria-pressed="true"] { background: rgba(90,90,90,0.95); color: #fff; }
   /* Lightbox: full screen, dark gray; + and - to zoom, drag to look around */
@@ -220,10 +221,10 @@
     <img id="lbimg" alt="">
     <p class="lb-caption" id="lbcap" hidden></p>
     <div class="ctl">
-      <button class="info" type="button" aria-label="Show caption" aria-pressed="false" aria-controls="lbcap">i</button>
       <button class="out" type="button" aria-label="Zoom out">&minus;</button>
       <button class="fit" type="button" aria-label="Center and fit">&bull;</button>
       <button class="in" type="button" aria-label="Zoom in">+</button>
+      <button class="info gap" type="button" aria-label="Show caption" aria-pressed="false" aria-controls="lbcap">i</button>
       <button class="close" type="button" aria-label="Close">&times;</button>
     </div>
   </div>
