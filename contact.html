@@ -29,16 +29,20 @@
   .menu[hidden] { display: none; }
   .menu a { color: #000; text-decoration: none; font-size: 32px; font-weight: 100; letter-spacing: 0.08em; line-height: 1.6; }
   .menu a:hover { color: #777; }
-  main { padding: calc(var(--bar) + 120px) 24px 48px; }
+  main {
+    min-height: 100vh; box-sizing: border-box; padding: var(--bar) 24px 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  }
   h2 { margin: 0 0 28px; font-size: 32px; font-weight: 100; letter-spacing: 0.08em; }
-  .lines { margin: 0; font-size: 16px; font-weight: 300; line-height: 1.6; letter-spacing: 0.02em; }
+  .note { margin: 0 0 24px; max-width: 440px; font-size: 16px; font-weight: 300; line-height: 1.6; color: #555; }
+  .lines { margin: 0; font-size: 18px; font-weight: 300; line-height: 1.6; letter-spacing: 0.02em; }
   .lines a { color: #000; text-decoration: none; border-bottom: 1px solid #bbb; }
   .lines a:hover { color: #777; }
   @media (max-width: 700px) {
     :root { --bar: 56px; }
     .name { font-size: 18px; right: 16px; }
     .menu-btn { left: 16px; }
-    main { padding: calc(var(--bar) + 64px) 16px 40px; }
+    main { padding: var(--bar) 16px 0; }
   }
 </style>
 </head>
@@ -54,9 +58,8 @@
   </nav>
   <main>
     <h2>Contact</h2>
-    <p class="lines">
-      <a href="mailto:studio@qutaybaalqaysi.com">studio@qutaybaalqaysi.com</a>
-    </p>
+    <p class="note">For inquiries about the work, exhibitions or studio visits, please write. Thank you, I will reply shortly.</p>
+    <p class="lines" id="email">studio [at] qutaybaalqaysi.com</p>
   </main>
   <script>
     var mb = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
@@ -65,6 +68,11 @@
       var open = menu.hidden; menu.hidden = !open;
       mb.innerHTML = open ? X : HAM; mb.setAttribute('aria-expanded', String(open));
     });
+    /* The address is put together here, so it is not in the page source for spam robots */
+    (function () {
+      var a = 'studio', d = 'qutaybaalqaysi.com', e = a + '@' + d, p = document.getElementById('email'), l = document.createElement('a');
+      l.href = 'mailto:' + e; l.textContent = e; p.textContent = ''; p.appendChild(l);
+    })();
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) mb.click(); });
   </script>
 </body>
