@@ -71,20 +71,21 @@
   .search li i { font-size: 17px; }
   .search li span { color: #8a8a8a; }
   .search li:hover { color: #777; }
+  /* Layout rules (see the Spec doc): margin M on top, left and right; the painting hangs
+     from the top line; caption and buttons are locked to the bottom, M from the edges.
+     M is 48 px on a computer, 32 px on a phone. The text lines up with M. */
+  .lb { --m: 48px; }
+  @media (max-width: 700px) { .lb { --m: 32px; } }
   .lb-caption {
-    position: absolute; left: 24px; bottom: 24px; z-index: 2;
-    margin: 0; padding: 12px 16px; border-radius: 4px;
+    position: absolute; z-index: 2;
+    left: calc(var(--m) - 10px); right: calc(var(--m) - 10px); bottom: calc(var(--m) + 32px + 6px);
+    margin: 0; padding: 6px 10px; border-radius: 4px;
     background: rgba(43,43,43,0.85); color: #eee;
     font-size: 12.5px; font-weight: 300; line-height: 1.4;
-    max-width: 340px;
   }
   .lb-caption[hidden] { display: none; }
   .lb-caption { animation: capfade 0.25s ease; }
   @keyframes capfade { from { opacity: 0; } to { opacity: 1; } }
-  @media (max-width: 700px) {
-    .lb-caption { left: 16px; right: 16px; bottom: 64px; max-width: none; }
-    .lb .ctl { right: 16px; }
-  }
   .lb .gap { margin-left: 20px; }
   .lb .info[aria-pressed="true"] { background: rgba(90,90,90,0.95); color: #fff; }
   /* Lightbox: full screen, dark gray; + and - to zoom, drag to look around */
@@ -104,7 +105,7 @@
   }
   .lb img:active { cursor: grabbing; }
   .lb .ctl {
-    position: absolute; right: 24px; bottom: 24px; z-index: 2;
+    position: absolute; right: var(--m); bottom: var(--m); z-index: 2;
     display: flex; gap: 8px;
   }
   .lb button {
@@ -248,21 +249,18 @@
         img.style.left = 'calc(50% + ' + x + 'px)'; img.style.top = 'calc(50% + ' + y + 'px)';
         if (typeof placeCap === 'function') placeCap();
       }
-      /* Phones: the painting always sits in the space above a fixed caption area,
-         so showing or hiding the caption never moves it */
-      var PHONE = 700, CAP_TOP = 64 + 112 + 16; /* buttons, caption space, gap */
+      /* Every screen: the painting hangs M from the top, at least M from the sides,
+         and stops M above the caption space; showing the caption never moves it */
+      var CAP_SPACE = 92;   /* room for a five line caption */
       function center() {
-        img.style.width = img.style.height = img.style.maxWidth = img.style.maxHeight = '';
-        var phone = innerWidth <= PHONE, areaTop = 16, areaBottom = innerHeight;
-        if (phone) {
-          areaBottom = innerHeight - CAP_TOP;
-          img.style.maxWidth = (innerWidth - 64) + 'px';
-          img.style.maxHeight = (areaBottom - areaTop) + 'px';
-        }
+        var m = parseFloat(getComputedStyle(lb).getPropertyValue('--m')) || 48;
+        var bottom = innerHeight - (m + 32 + 6 + CAP_SPACE) - m;
+        img.style.width = img.style.height = '';
+        img.style.maxWidth = (innerWidth - 2 * m) + 'px';
+        img.style.maxHeight = Math.max(80, bottom - m) + 'px';
         bw = img.offsetWidth; bh = img.offsetHeight;
         img.style.maxWidth = img.style.maxHeight = 'none';
-        z = 1; x = -bw / 2;
-        y = phone ? (areaTop + areaBottom) / 2 - bh / 2 - innerHeight / 2 : -bh / 2;
+        z = 1; x = -bw / 2; y = m - innerHeight / 2;
         draw();
       }
       function zoom(f, cx, cy) {
