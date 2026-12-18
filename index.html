@@ -79,6 +79,10 @@
     max-width: 340px;
   }
   .lb-caption[hidden] { display: none; }
+  @media (max-width: 700px) {
+    .lb-caption { left: 16px; right: 16px; bottom: 76px; max-width: none; }
+    .lb .ctl { right: 16px; }
+  }
   .lb .gap { margin-left: 20px; }
   .lb .info { font: italic 400 18px/36px Georgia, "Times New Roman", serif; }
   .lb .info[aria-pressed="true"] { background: rgba(90,90,90,0.95); color: #fff; }
