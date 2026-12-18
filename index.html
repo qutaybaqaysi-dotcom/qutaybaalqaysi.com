@@ -304,15 +304,47 @@
       lb.addEventListener('wheel', function (e) {
         e.preventDefault(); zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX, e.clientY);
       }, { passive: false });
-      img.addEventListener('pointerdown', function (e) {
-        drag = { px: e.clientX, py: e.clientY, x: x, y: y }; img.setPointerCapture(e.pointerId);
+      /* One finger or the mouse drags; two fingers pinch to zoom in and out */
+      var pts = {}, pinch = null, gestured = false;
+      function count() { return Object.keys(pts).length; }
+      function startDrag() {
+        var id = Object.keys(pts)[0];
+        drag = id ? { px: pts[id].x, py: pts[id].y, x: x, y: y } : null;
+      }
+      function spread() {
+        var k = Object.keys(pts), a = pts[k[0]], b = pts[k[1]];
+        return { d: Math.hypot(a.x - b.x, a.y - b.y), mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 };
+      }
+      lb.addEventListener('pointerdown', function (e) {
+        if (e.target.closest('button')) return;
+        pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+        try { lb.setPointerCapture(e.pointerId); } catch (err) {}
+        if (count() === 2) { drag = null; pinch = spread().d; gestured = true; } else { startDrag(); }
       });
-      img.addEventListener('pointermove', function (e) {
-        if (!drag || z === 1) return;
-        x = drag.x + e.clientX - drag.px; y = drag.y + e.clientY - drag.py; draw();
+      lb.addEventListener('pointermove', function (e) {
+        if (!pts[e.pointerId]) return;
+        pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+        if (count() === 2 && pinch) {
+          var sp = spread();
+          if (pinch > 0) zoom(sp.d / pinch, sp.mx, sp.my);
+          pinch = sp.d;
+        } else if (drag && z > 1) {
+          var dx = e.clientX - drag.px, dy = e.clientY - drag.py;
+          if (Math.abs(dx) + Math.abs(dy) > 4) gestured = true;
+          x = drag.x + dx; y = drag.y + dy; draw();
+        }
       });
-      img.addEventListener('pointerup', function () { drag = null; });
-      lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+      function lift(e) {
+        delete pts[e.pointerId];
+        if (count() < 2) pinch = null;
+        startDrag();
+      }
+      lb.addEventListener('pointerup', lift);
+      lb.addEventListener('pointercancel', lift);
+      lb.addEventListener('click', function (e) {
+        if (gestured) { gestured = false; return; }
+        if (e.target === lb) close();
+      });
       document.addEventListener('keydown', function (e) {
         if (lb.hidden) return;
         if (e.key === 'Escape') close();
