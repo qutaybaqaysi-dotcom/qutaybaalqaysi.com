@@ -244,6 +244,7 @@
       function draw() {
         img.style.width = bw * z + 'px'; img.style.height = bh * z + 'px';
         img.style.left = 'calc(50% + ' + x + 'px)'; img.style.top = 'calc(50% + ' + y + 'px)';
+        if (typeof placeCap === 'function') placeCap();
       }
       function center() {
         img.style.width = img.style.height = img.style.maxWidth = img.style.maxHeight = '';
@@ -266,7 +267,20 @@
         if (img.complete) { center(); } else { img.onload = center; }
       }
       var info = lb.querySelector('.info'), cap = document.getElementById('lbcap');
-      function showCap(on) { cap.hidden = !on; info.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+      addEventListener('resize', function () { if (!lb.hidden) placeCap(); });
+      /* On phones, when the painting fits the screen, the caption sits below it:
+         left edge lined up with the painting, centered between painting and buttons */
+      function placeCap() {
+        if (!cap || cap.hidden) return;
+        var st = cap.style; st.top = st.left = st.right = st.bottom = st.background = st.padding = '';
+        if (innerWidth > 700 || z !== 1) return;
+        var r = img.getBoundingClientRect(), c = lb.querySelector('.ctl').getBoundingClientRect();
+        st.background = 'none'; st.padding = '0'; st.left = r.left + 'px'; st.right = (innerWidth - r.right) + 'px';
+        var ch = cap.offsetHeight, space = c.top - r.bottom;
+        if (space < ch + 12) { st.top = st.left = st.right = st.background = st.padding = ''; return; }
+        st.bottom = 'auto'; st.top = (r.bottom + (space - ch) / 2) + 'px';
+      }
+      function showCap(on) { cap.hidden = !on; info.setAttribute('aria-pressed', on ? 'true' : 'false'); placeCap(); }
       info.addEventListener('click', function () { showCap(cap.hidden); });
       function close() { lb.hidden = true; showCap(false); }
       work.addEventListener('click', open);
