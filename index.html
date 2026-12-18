@@ -82,7 +82,7 @@
   .lb-caption { animation: capfade 0.25s ease; }
   @keyframes capfade { from { opacity: 0; } to { opacity: 1; } }
   @media (max-width: 700px) {
-    .lb-caption { left: 16px; right: 16px; bottom: 68px; max-width: none; }
+    .lb-caption { left: 16px; right: 16px; bottom: 64px; max-width: none; }
     .lb .ctl { right: 16px; }
   }
   .lb .gap { margin-left: 20px; }
@@ -250,12 +250,12 @@
       }
       /* Phones: the painting always sits in the space above a fixed caption area,
          so showing or hiding the caption never moves it */
-      var PHONE = 700, CAP_SPACE = 120;
+      var PHONE = 700, CAP_TOP = 64 + 112 + 16; /* buttons, caption space, gap */
       function center() {
         img.style.width = img.style.height = img.style.maxWidth = img.style.maxHeight = '';
         var phone = innerWidth <= PHONE, areaTop = 16, areaBottom = innerHeight;
         if (phone) {
-          areaBottom = innerHeight - 24 - 32 - CAP_SPACE;
+          areaBottom = innerHeight - CAP_TOP;
           img.style.maxWidth = (innerWidth - 64) + 'px';
           img.style.maxHeight = (areaBottom - areaTop) + 'px';
         }
@@ -283,15 +283,7 @@
       addEventListener('resize', function () { if (!lb.hidden && z === 1) center(); });
       /* On phones, when the painting fits the screen, the caption sits below it:
          left edge lined up with the painting, centered between painting and buttons */
-      function placeCap() {
-        if (!cap || cap.hidden) return;
-        var st = cap.style; st.top = st.left = st.right = st.bottom = st.background = st.padding = '';
-        if (innerWidth > PHONE || z !== 1) return;
-        var r = img.getBoundingClientRect(), c = lb.querySelector('.ctl').getBoundingClientRect();
-        st.background = 'none'; st.padding = '0'; st.left = r.left + 'px'; st.right = (innerWidth - r.right) + 'px';
-        if (c.top - r.bottom < cap.offsetHeight + 20) { st.top = st.left = st.right = st.background = st.padding = ''; return; }
-        st.bottom = 'auto'; st.top = (r.bottom + 16) + 'px';
-      }
+      function placeCap() {}
       function showCap(on) { cap.hidden = !on; info.setAttribute('aria-pressed', on ? 'true' : 'false'); placeCap(); }
       info.addEventListener('click', function () { showCap(cap.hidden); });
       function close() { lb.hidden = true; showCap(false); }
