@@ -79,6 +79,8 @@
     max-width: 340px;
   }
   .lb-caption[hidden] { display: none; }
+  .lb-caption { animation: capfade 0.25s ease; }
+  @keyframes capfade { from { opacity: 0; } to { opacity: 1; } }
   @media (max-width: 700px) {
     .lb-caption { left: 16px; right: 16px; bottom: 68px; max-width: none; }
     .lb .ctl { right: 16px; }
@@ -246,11 +248,22 @@
         img.style.left = 'calc(50% + ' + x + 'px)'; img.style.top = 'calc(50% + ' + y + 'px)';
         if (typeof placeCap === 'function') placeCap();
       }
+      /* Phones: the painting always sits in the space above a fixed caption area,
+         so showing or hiding the caption never moves it */
+      var PHONE = 700, CAP_SPACE = 120;
       function center() {
         img.style.width = img.style.height = img.style.maxWidth = img.style.maxHeight = '';
+        var phone = innerWidth <= PHONE, areaTop = 16, areaBottom = innerHeight;
+        if (phone) {
+          areaBottom = innerHeight - 24 - 32 - CAP_SPACE;
+          img.style.maxWidth = (innerWidth - 64) + 'px';
+          img.style.maxHeight = (areaBottom - areaTop) + 'px';
+        }
         bw = img.offsetWidth; bh = img.offsetHeight;
         img.style.maxWidth = img.style.maxHeight = 'none';
-        z = 1; x = -bw / 2; y = -bh / 2; draw();
+        z = 1; x = -bw / 2;
+        y = phone ? (areaTop + areaBottom) / 2 - bh / 2 - innerHeight / 2 : -bh / 2;
+        draw();
       }
       function zoom(f, cx, cy) {
         var nz = Math.min(4, Math.max(1, z * f));
@@ -267,18 +280,17 @@
         if (img.complete) { center(); } else { img.onload = center; }
       }
       var info = lb.querySelector('.info'), cap = document.getElementById('lbcap');
-      addEventListener('resize', function () { if (!lb.hidden) placeCap(); });
+      addEventListener('resize', function () { if (!lb.hidden && z === 1) center(); });
       /* On phones, when the painting fits the screen, the caption sits below it:
          left edge lined up with the painting, centered between painting and buttons */
       function placeCap() {
         if (!cap || cap.hidden) return;
         var st = cap.style; st.top = st.left = st.right = st.bottom = st.background = st.padding = '';
-        if (innerWidth > 700 || z !== 1) return;
+        if (innerWidth > PHONE || z !== 1) return;
         var r = img.getBoundingClientRect(), c = lb.querySelector('.ctl').getBoundingClientRect();
         st.background = 'none'; st.padding = '0'; st.left = r.left + 'px'; st.right = (innerWidth - r.right) + 'px';
-        var ch = cap.offsetHeight, space = c.top - r.bottom;
-        if (space < ch + 12) { st.top = st.left = st.right = st.background = st.padding = ''; return; }
-        st.bottom = 'auto'; st.top = (r.bottom + (space - ch) / 2) + 'px';
+        if (c.top - r.bottom < cap.offsetHeight + 20) { st.top = st.left = st.right = st.background = st.padding = ''; return; }
+        st.bottom = 'auto'; st.top = (r.bottom + 16) + 'px';
       }
       function showCap(on) { cap.hidden = !on; info.setAttribute('aria-pressed', on ? 'true' : 'false'); placeCap(); }
       info.addEventListener('click', function () { showCap(cap.hidden); });
